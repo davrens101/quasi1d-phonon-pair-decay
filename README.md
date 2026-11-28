@@ -1,4 +1,5 @@
 # Pair density matrices and axial helicity for quantum bond phonons on cylinders
+Research record: [Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://supermatics.io/research/quasi1d-phonon-pair-decay).
 
 Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197.
 
