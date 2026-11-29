@@ -47,3 +47,11 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 AI research agents generated proofs, checks, code and manuscript drafts under D. Rens' direction and review. The software is released under Apache-2.0; the manuscript is CC BY 4.0.
+
+## How to cite
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24369897.svg)](https://doi.org/10.5281/zenodo.24369897)
+
+For citation, see the associated Zenodo records: [Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://doi.org/10.5281/zenodo.24369897); [Replay supplement for Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://doi.org/10.5281/zenodo.24369899).
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
