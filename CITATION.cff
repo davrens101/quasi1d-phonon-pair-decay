@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and its replay supplement. The six-page repository manuscript is at note/main.pdf; see BUILD.md for the pinned build."
+message: "Please cite the preprint and its replay supplement. The six-page repository manuscript is at note/main.pdf; see BUILD.md for its SHA-256 and reproduction instructions."
 title: "Pair density matrices and axial helicity for quantum bond phonons on cylinders"
 authors:
   - family-names: Rens

@@ -47,7 +47,7 @@ In Holstein, an oscillator couples to the electron density at a site. In bond SS
 \label{tab:results}
 \small
 \raggedright
-Cylinders have $L\ge3$ periodic columns with $W\ge1$ sites per column, both integers. Each site has one axial link to its counterpart in the next column; all other hopping is within columns. Both spins have the same real hopping $-t$ at zero flux, with $t>0$. A neutral bond oscillator modulates hopping in SSH; the axial twist phases both bare and modulated hopping. In Holstein, a neutral site oscillator couples to density, and the twist phases only the hopping. Both models have positive coupling scale $U=F^2/K$ (force coefficient $F$, spring constant $K$), positive phonon energy $\Omega$, positive temperature in energy units $\tau$ (so $\beta=1/\tau$), no direct electron interactions and any fixed electron number.\par\smallskip
+Cylinders have $L\ge3$ periodic columns with $W\ge1$ sites per column, both integers. Each site has one axial link to its counterpart in the next column; all other hopping is within columns. Both spins have the same real hopping $-t$ at zero flux, with $t>0$. The free phonons are independent neutral harmonic oscillators: one per bond in SSH (coupled to hopping) or one per site in Holstein (coupled to density). The axial twist phases both bare and modulated hopping in SSH and only the hopping in Holstein. Both models have positive coupling scale $U=F^2/K$ (force coefficient $F$, spring constant $K$), positive phonon energy $\Omega$, positive temperature in energy units $\tau$ (so $\beta=1/\tau$), no direct electron interactions and any fixed electron number.\par\smallskip
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}X l l@{}}
 \toprule
 Result & Additional conditions & Status & Where \\
@@ -55,7 +55,7 @@ Result & Additional conditions & Status & Where \\
 Pair matrix: positivity and no extensive eigenvalue at fixed width & The norm bound at fixed width is independent of length. & proved & Theorem~\ref{thm:cylinder} \\
 Equal-time charge correlations: exponential decay & Electronic fields of opposite nonzero charge in column intervals at positive cyclic separation, with supports fixed as the cylinder grows. & proved & Theorem~\ref{thm:cylinder} \\
 Zero-flux axial helicity: absolute bound and no positive-temperature axial stiffness at fixed width & Absolute bound when the decay factor is at most $1/9$. Separately, helicity vanishes as $L/W\to\infty$ at fixed $t,U,\tau$, even if the width grows. & proved & Theorem~\ref{thm:cylinder} \\
-Square: for imaginary axial phase $x$ per link, the per-site quadratic cost of $s=\cosh x$ at $x=0$ is $>\beta t/16$, uniform in $\Omega>0$ & Even isotropic Holstein square torus at zero flux, half an electron per site, $0<U\le t/4$ and $0<\tau\le t/64$. This is not a bound on physical flux curvature or square-lattice stiffness. & proved & Appendix~\ref{app:square} \\
+Square: for imaginary axial phase $x$ per link, the per-site quadratic cost of $s=\cosh x$ at $x=0$ is $>\beta t/16$, uniform in $\Omega>0$ & Even isotropic Holstein square torus with one independent neutral harmonic oscillator per site in the free phonon model. Zero flux, half an electron per site, $0<U\le t/4$ and $0<\tau\le t/64$. This is not a bound on physical flux curvature or square-lattice stiffness. & proved & Appendix~\ref{app:square} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -63,7 +63,7 @@ Square: for imaginary axial phase $x$ per link, the per-site quadratic cost of $
 \section{Model and bounds}\label{sec:model}
 Take $L\ge3$ periodic columns, each with a positive integer number $W$ of sites. Each site has one axial edge to its counterpart in the next column. Transverse hopping stays within columns. Both spin species have the same real hopping $-t$ at zero flux, with $t>0$.
 
-In SSH, each bond $e$ has a neutral oscillator of energy $\Omega>0$. Its coupling is $b_eB_e$, where $B_e$ is the spin-summed Hermitian hopping and $b_e=FX_e$, with force coefficient $F$ and displacement $X_e$. The spring constant $K$ sets the energy scale $U=F^2/K>0$; no sign of $F$ is prescribed. The axial twist enters both bare and oscillator-modulated hopping. Holstein instead uses $b_i n_i$, with the same convention for the energy coordinate $b_i$ of a neutral site oscillator and the electron density $n_i$ at site $i$. The twist enters the hopping only, not the density coupling. There are no direct electron interactions.
+The free phonons are independent neutral harmonic oscillators of energy $\Omega>0$, one per bond in SSH or one per site in Holstein. In SSH the coupling on bond $e$ is $b_eB_e$, where $B_e$ is the spin-summed Hermitian hopping and $b_e=FX_e$, with force coefficient $F$ and displacement $X_e$. The spring constant $K$ sets the energy scale $U=F^2/K>0$; no sign of $F$ is prescribed. The axial twist enters both bare and oscillator-modulated hopping. Holstein instead uses $b_i n_i$, with the same convention for the oscillator energy coordinate $b_i$ and the electron density $n_i$ at site $i$. The twist enters the hopping only, not the density coupling. There are no direct electron interactions.
 
 Let $T$ be temperature, $k_B$ Boltzmann's constant, $\tau=k_BT$ and $\beta=1/\tau$. Define
 \[

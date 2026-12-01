@@ -3,7 +3,7 @@
 - Opened with a plain-language Overview, model schematic and Results at a glance table. The main text keeps the setup, Theorem 1, an explanation of what the bounds do and do not imply, and a short proof sketch.
 - Moved the complex-gauge pressure comparison to Appendix A, the charge-transport and pair-matrix proof to Appendix B, the winding and helicity proof to Appendix C, and the square-lattice limitation to Appendix D. Kept the proof steps, changed `Rayleigh--Ritz` to `Rayleigh-Ritz`, and defined the proof notation where it is introduced.
 - Kept both DOIs, the source link and the README's AI-use and licence line. No separate funding, competing-interest or acknowledgments text appears in the baseline. The byline keeps the existing affiliation, adds `davisrens@gmail.com`, and carries the affiliation-confirmation comment.
-- Page count: 4 at baseline `cce4f2a`, 6 at review input `962cce1`, and 6 after the review fixes. The tracked PDF at `note/main.pdf` is 133,021 bytes; SHA-256 `1d3686d1c4f850849de26dd65babfc94c2e699c61d805b4d9e0da0bfd993800e`. It is linked from the README. `_readable/` remains untracked.
+- Page count: 4 at baseline `cce4f2a`, 6 at round 2 input `580199a`, and 6 after round 2. The tracked PDF at `note/main.pdf` is 133,132 bytes; SHA-256 `6befbeb90656889d748617f46eb48ef6a1d3142cf729b302dc93e2be1ef022e2`. It is linked from the README. `_readable/` remains untracked.
 
 ## Round 1 review fixes
 
@@ -11,6 +11,10 @@
 2. Stated the strict per-site Holstein square bound `> βt/16` for the quadratic gauge cost, uniformly at positive phonon energy, with no implication for physical flux curvature or stiffness. Appendix D identifies the expansion whose coefficient is bounded.
 3. Defined the canonical and cutoff partition functions, Fourier coefficients, time ordering, insertions, free oscillator Hamiltonian, column number, gauge parameters and site count before use.
 4. Expanded SSH and BKT in the README and defined the four plot quantities before the preview.
+
+## Round 2 review fix
+
+1. Stated the free phonon assumptions from `RIGOR.md` in the manuscript model and both results tables: independent neutral harmonic oscillators, one per SSH bond or Holstein site. The square Holstein rows explicitly require one such free oscillator per site. These assumptions explain why the SSH harmonic covariance in Appendix A contributes no cross-bond terms. Theorem 1 and its proof are unchanged.
 
 ## Figures and sources
 

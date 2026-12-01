@@ -1,6 +1,6 @@
 # Manuscript build
 
-The repository ships [the reviewed PDF](note/main.pdf) (6 pages, 133,021 bytes; SHA-256 `1d3686d1c4f850849de26dd65babfc94c2e699c61d805b4d9e0da0bfd993800e`). `MANIFEST.sha256` covers all tracked files except itself; verify it from the repository root with `sha256sum -c MANIFEST.sha256`.
+The repository ships [the reviewed PDF](note/main.pdf) (6 pages, 133,132 bytes; SHA-256 `6befbeb90656889d748617f46eb48ef6a1d3142cf729b302dc93e2be1ef022e2`). `MANIFEST.sha256` covers all tracked files except itself; verify it from the repository root with `sha256sum -c MANIFEST.sha256`.
 
 ## Reproduce the PDF
 
