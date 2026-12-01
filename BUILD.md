@@ -1,6 +1,6 @@
 # Manuscript build
 
-The reviewed PDF is `_readable/main.pdf` (6 pages, 128,105 bytes; SHA-256 `351b05980a86bee5e77ca423824c84802bdcde03942e4894c2d9dca39d7d84cb`). It is a build product, not a tracked file. `MANIFEST.sha256` covers all tracked files except itself; verify it from the repository root with `sha256sum -c MANIFEST.sha256`.
+The repository ships [the reviewed PDF](note/main.pdf) (6 pages, 133,021 bytes; SHA-256 `1d3686d1c4f850849de26dd65babfc94c2e699c61d805b4d9e0da0bfd993800e`). `MANIFEST.sha256` covers all tracked files except itself; verify it from the repository root with `sha256sum -c MANIFEST.sha256`.
 
 ## Reproduce the PDF
 
@@ -13,7 +13,8 @@ mkdir -p _readable
   export SOURCE_DATE_EPOCH="$(cat source-date-epoch.txt)"
   tectonic -X compile main.tex --keep-logs --outdir ../_readable
 )
-sha256sum _readable/main.pdf
+cmp note/main.pdf _readable/main.pdf
+sha256sum note/main.pdf
 ```
 
 `note/source-date-epoch.txt` pins `1795952406`, the timestamp of the baseline commit `cce4f2a`. Keep the tracked vector figures unchanged when checking the PDF hash. CI also builds with pdfLaTeX and BibTeX using the same epoch and checks the references and links. Its PDF is not expected to match the Tectonic hash.
