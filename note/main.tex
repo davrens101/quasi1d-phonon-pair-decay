@@ -1,10 +1,18 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,tabularx}
+\graphicspath{{figures/}}
+\usepackage{titling}
+\setlength{\droptitle}{-38pt}
+\predate{}
+\postdate{}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
 \title{Pair density matrices and axial helicity for quantum bond phonons on cylinders}
-\author{Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197}
+% AFFILIATION: confirm with Davis at submission
+\author{Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197%
+  \texorpdfstring{\\\href{mailto:davisrens@gmail.com}{\nolinkurl{davisrens@gmail.com}}}{}}
 \date{}
 \newcommand{\LINEARTHREEDOI}{https://doi.org/10.5281/zenodo.24369897}
 \newcommand{\LINEARTHREESUPPDOI}{https://doi.org/10.5281/zenodo.24369899}
@@ -12,18 +20,60 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the spinful bond Su--Schrieffer--Heeger Hamiltonian on a finite-width cylinder at positive temperature, the electronic two-particle density matrix has a length-uniform operator-norm bound and the axial isothermal helicity vanishes exponentially with length. The constants are explicit, uniform in the phonon energy and valid in every canonical sector. The proof uses a complex charge gauge; a Gaussian interpolation controls its pressure cost despite the unbounded quantum bond coordinate. The density-coupled Holstein model follows as a simpler case. The bounds are not a square-lattice BKT estimate.
+In the spinful bond Su-Schrieffer-Heeger and density-coupled Holstein models, the full electronic pair density matrix has a length-uniform norm bound at positive temperature and fixed cylinder width. The equilibrium axial helicity vanishes exponentially with length. The explicit bounds hold at every positive phonon energy and fixed electron number. A complex charge gauge and a Gaussian interpolation control the unbounded bond coordinate. The bounds do not estimate a square-lattice Berezinskii-Kosterlitz-Thouless transition.
 \end{abstract}
 
-\section{Statement and context}
-Take $L\ge3$ periodic columns, with $W$ sites in each column, one axial edge per site to its counterpart in the next column, and transverse hopping within columns. The two spin species have real hopping $-t$ at zero flux, with $t>0$. A neutral oscillator of energy $\Omega>0$ on each bond contributes $b_eB_e$, with $b_e=FX_e$, $U=F^2/K>0$, and $B_e$ the spin-summed Hermitian hopping. The SSH flux enters both bare and oscillator-modulated hopping. Holstein instead puts $b_i n_i$ on sites. There are no direct electron interactions. Define $\tau=k_BT$, $\beta=1/\tau$, and
+\section{Overview}
+At positive temperature and fixed cylinder width, neither bond Su-Schrieffer-Heeger (SSH) nor density-coupled Holstein can sustain extensive electron-pair order. The largest eigenvalue of the full pair density matrix stays bounded. The equilibrium response to an axial twist also vanishes as the length-to-width ratio grows without bound at fixed hopping, coupling and temperature.
+
+In Holstein, an oscillator couples to the electron density at a site. In bond SSH, it changes how electrons hop between sites (Figure~\ref{fig:cylinder}). The proof traces over the unbounded oscillator coordinate without sending the phonon energy to zero.
+
+\paragraph{Scope.} Table~\ref{tab:results} distinguishes the cylinder bounds from a limitation on a square. The bounds settle neither a square-lattice transition nor zero-temperature behaviour.
+
+\paragraph{Organisation.} Sections~\ref{sec:model} and~\ref{sec:reading} state and explain the bounds. Appendices~\ref{app:pressure} to~\ref{app:wind} prove the cylinder results; Appendix~\ref{app:square} treats the square.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.76\linewidth]{cylinder-schematic.pdf}
+\caption{Axial links wrap at the seam (dashed arc). The diamond marks an SSH bond oscillator; Holstein oscillators sit on sites. Source: \texttt{note/main.tex}.}
+\label{fig:cylinder}
+\end{figure}
+
+\clearpage
+
+\begin{table}[!t]
+\centering
+\caption{Results at a glance. Cylinder setup (Section~\ref{sec:model}): spinful bond SSH or density-coupled Holstein, at least three periodic columns, one axial link per site to the next column, transverse links within columns, positive hopping, coupling, temperature and phonon energy, no direct electron interactions, and any fixed electron number.}
+\label{tab:results}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.29\textwidth}>{\raggedright\arraybackslash}X l l@{}}
+\toprule
+Result & Additional conditions & Status & Where \\
+\midrule
+Pair matrix: positivity, norm bound and no extensive eigenvalue & At fixed width, the norm bound is independent of length. & proved & Theorem~\ref{thm:cylinder} \\
+Equal-time charge correlations: exponential decay & Fixed-support electronic fields of opposite nonzero charge in separated column intervals. & proved & Theorem~\ref{thm:cylinder} \\
+Zero-flux axial helicity: absolute bound and vanishing limit & Bound if the decay factor is at most one ninth. Limit at fixed hopping, coupling and temperature as the aspect ratio tends to infinity. & proved & Theorem~\ref{thm:cylinder} \\
+Square: positive lower bound on quadratic gauge cost, uniform in phonon energy & Even isotropic Holstein square torus, zero flux, half an electron per site, positive coupling at most one quarter of the hopping, positive temperature in energy units at most one sixty-fourth of the hopping. & proved & Appendix~\ref{app:square} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Model and bounds}\label{sec:model}
+Take $L\ge3$ periodic columns, each with $W\ge1$ sites. Each site has one axial edge to its counterpart in the next column. Transverse hopping stays within columns. The two spin species have real hopping $-t$ at zero flux, with $t>0$.
+
+In SSH, each bond $e$ has a neutral oscillator of energy $\Omega>0$. Its coupling is $b_eB_e$, where $B_e$ is the spin-summed Hermitian hopping and $b_e=FX_e$, with coupling $F$ and displacement $X_e$. The spring constant $K$ sets the energy scale $U=F^2/K>0$. Flux enters both bare and oscillator-modulated hopping. Holstein uses $b_i n_i$ instead, with a site oscillator energy coordinate $b_i$ and density $n_i$ at site $i$. There are no direct electron interactions.
+
+Let $T$ be temperature, $k_B$ Boltzmann's constant, $\tau=k_BT$ and $\beta=1/\tau$. Define
 \[
  E=t+2U\quad\text{(SSH)},\qquad E=t\quad\text{(Holstein)},\qquad
  a=\min\{1,(8\beta WE)^{-1}\},\quad \delta=e^{-aL/2}.
 \]
-Let $\Gamma_{ij,kl}=\langle c_i^\dagger c_j^\dagger c_l c_k\rangle$ on the ordered spin-orbital pairs $i<j$, $k<l$. For axial electron flux $\theta$, use $\theta/L$ per link and let $F_N(\theta)$ be the canonical free energy. A pair sees $2\theta$, so its helicity in this geometry is $\rho_x=L F_N''(0)/(4W)$.
+Let $c_i^\dagger$ and $c_i$ create and annihilate an electron in spin orbital $i$, and let brackets denote the Gibbs expectation at fixed electron number $N$. The pair matrix $\Gamma_{ij,kl}=\langle c_i^\dagger c_j^\dagger c_l c_k\rangle$ is indexed by ordered spin-orbital pairs $i<j$, $k<l$. A fixed-support field is an electronic operator on finitely many spin orbitals; its charge is the change in electron number it induces.
+
+For axial electron flux $\theta$, use $\theta/L$ per link and let $F_N(\theta)$ be the canonical free energy. A pair sees $2\theta$, so its axial helicity in this geometry is $\rho_x=L F_N''(0)/(4W)$.
 
 \begin{theorem}
+\label{thm:cylinder}
 At every $\tau>0$, for all canonical sectors and all $\Omega>0$,
 \[
  0\le\Gamma,\qquad \|\Gamma\|\le8W^2\left(\frac{1+e^{-a/2}}{1-e^{-a/2}}\right)^2,
@@ -32,10 +82,29 @@ At every $\tau>0$, for all canonical sectors and all $\Omega>0$,
 \]
 Equal-time correlations of fixed-support fields of opposite nonzero charge in separated column intervals decay at least as a constant times $\exp(-a |q| r/2)$, with $q$ the charge of either field in absolute value and $r$ the cyclic column separation. In particular there is no extensive Yang eigenvalue or positive-temperature axial stiffness at fixed $W$. The axial helicity also vanishes along any family with $L/W\to\infty$ at fixed $t,U,\tau$.
 \end{theorem}
+\clearpage
 
-Koma and Tasaki's electronic correlation bounds and the extension of Macris and Ruiz are direct predecessors of the complex-gauge step \cite{koma,macris}; Bogoliubov-inequality results for electronic pair order and low-dimensional geometries give complementary context \cite{su,gelfert}. Related arguments for spin order and for unbounded bosons have different observables and hypotheses \cite{loss,stachura}. The Holstein absence result is of the familiar density-coupled type. The point here is to handle the unbounded \emph{bond} hopping by its exact oscillator trace, control the full Yang matrix rather than a fixed pair separation, and bound the winding dependence of the free energy. These are scope distinctions, not a priority claim. The rate depends on $T$ and goes to zero as $T\downarrow0$; no zero-temperature assertion follows.
+\section{Reading the bounds}\label{sec:reading}
+The pair-matrix bound controls the largest eigenvalue, not just a correlation between two specified pairs. At fixed $W$ it rules out growth proportional to the volume. The axial result concerns the curvature of the equilibrium free energy at zero flux, rather than a current measured in a driven system. Its upper bound, in units of $\tau$, is
+\begin{equation}\label{eq:helicity-envelope}
+ \frac{L}{W}\frac{\delta(1+\delta)}{(1-\delta)^3},\qquad \delta\le 1/9.
+\end{equation}
+At fixed hopping, coupling and temperature, $aW\ge\min\{1,(8\beta E)^{-1}\}>0$, so $\delta$ decreases exponentially with $L/W$. Figure~\ref{fig:helicity} shows how the bound falls with aspect ratio for one choice of energy scales. The gaps to the left of the two curves are where the theorem does not give a helicity bound, not evidence for nonzero stiffness.
 
-\section{The pressure cost in the complex gauge}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{helicity-envelope.pdf}
+\caption{Axial helicity envelopes from equation~\eqref{eq:helicity-envelope} in \texttt{note/main.tex}, for $t=U=\tau$ and any integer $W\ge1$, uniformly in $\Omega>0$. The markers denote $\delta=1/9$; the curves interpolate the formula between allowed discrete aspect ratios. These are upper bounds, not measurements. The vertical scale is logarithmic.}
+\label{fig:helicity}
+\end{figure}
+
+\paragraph{Proof sketch.} A complex charge gauge trades the separation of charged insertions for a cost in the partition function. For SSH, Gaussian integration over the bond oscillator bounds that cost by the integrated covariance, which does not depend on phonon energy (Appendix~\ref{app:pressure}). Matching creation and annihilation sites by column distance then bounds the sum of each row of the pair matrix (Appendix~\ref{app:pair}). For helicity, the same cost controls the Fourier coefficients of the flux-dependent partition function, which bound its curvature at zero flux (Appendix~\ref{app:wind}).
+
+\paragraph{Context and limits.} The charge gauge follows Koma and Tasaki and Macris and Ruiz \cite{koma,macris}. Bogoliubov-inequality results give complementary context for pair order \cite{su,gelfert}; other results treat spin order or unbounded bosons under different hypotheses \cite{loss,stachura}. The Holstein absence result is of the familiar density-coupled type. The proof here handles unbounded bond hopping, the full pair matrix and the flux winding terms. The decay rate tends to zero as $T$ tends to zero.
+
+\clearpage
+\appendix
+\section{The pressure cost in the complex gauge}\label{app:pressure}
 At real flux multiply the hopping on axial link $e$ by $s_e\ge1$. In SSH this scales its bare coefficient and oscillator force together. Since $\|B_e\|\le2$, the bare term contributes at most $2\beta t$ to $\partial_{s_e}\log Z$. For the SSH oscillator, the thermal harmonic path has periodic covariance $D$ for $b_e(u)$,
 \[
  D(u,v)=\frac{U\Omega}{2}\frac{e^{-\Omega r}+e^{-\Omega(\beta-r)}}{1-e^{-\beta\Omega}},
@@ -55,9 +124,9 @@ At finite oscillator cutoff, write the Hamiltonian with complex Peierls phase as
 \[
  |\operatorname{Tr}(Oe^{-\beta(A+iC)})|\le\|O\|\operatorname{Tr}e^{-\beta A}.
 \]
-Indeed each factor $e^{-\beta A/n}e^{-i\beta C/n}$ has Schatten $n$ norm $(\operatorname{Tr}e^{-\beta A})^{1/n}$. Take increasing oscillator Fock subspaces. For real parameters the linear oscillator terms are infinitesimally form-bounded relative to $H_{\rm ph}$, giving $H\ge H_{\rm ph}/2-C_0$ at fixed volume. Rayleigh--Ritz on the Fock form core gives decreasing eigenvalue approximations and a summable lower-spectrum bound for heat traces. The cutoff heat semigroups converge strongly by the Ritz resolvent in form norm, then in trace norm by positivity and convergence of their traces. Thus real traces and bounded insertions converge; a compressed real heat trace is always at most the full one. Use the same full free-oscillator normalization throughout. No limit of a heat trace at complex flux is required.
+Indeed each factor $e^{-\beta A/n}e^{-i\beta C/n}$ has Schatten $n$ norm $(\operatorname{Tr}e^{-\beta A})^{1/n}$. Take increasing oscillator Fock subspaces. For real parameters the linear oscillator terms are infinitesimally form-bounded relative to $H_{\rm ph}$, giving $H\ge H_{\rm ph}/2-C_0$ at fixed volume. Rayleigh-Ritz on the Fock form core gives decreasing eigenvalue approximations and a summable lower-spectrum bound for heat traces. The cutoff heat semigroups converge strongly by the Ritz resolvent in form norm, then in trace norm by positivity and convergence of their traces. Thus real traces and bounded insertions converge; a compressed real heat trace is always at most the full one. Use the same full free-oscillator normalization throughout. No limit of a heat trace at complex flux is required.
 
-\section{A charge-transport bound for the full pair matrix}
+\section{A charge-transport bound for the full pair matrix}\label{app:pair}
 Let $q_x$ be the net insertion charge in column $x$ for one matrix element. The electronic similarity generated by $\sum_x\phi_x n_x$ multiplies the insertion by $e^{\sum_x q_x\phi_x}$ and produces the imaginary phase differences of the same $\phi$. The preceding comparison gives
 \begin{equation}\label{eq:insertion}
  |\langle O\rangle|\le \|O\|\exp\left(\sum_x q_x\phi_x+2\beta WE\sum_x(\phi_x-\phi_{x+1})^2\right).
@@ -66,7 +135,7 @@ Take integer cumulative charges $q_x=Q_x-Q_{x-1}$, choose the lower median entry
 
 On the circle, $D_1$ is the minimum total column distance of a matching between creator and annihilator labels: any matching generates an integer flow with divergence $q$, and such flows differ only by additive constants in $Q$, with $\ell^1$ cost minimized at the median. Conversely the minimizing flow $Q_x-m$ decomposes into directed paths from excess to deficit; it has no directed cycle because its nonzero entries cannot all have the same sign on the whole circle. The induced matching costs no more than its length. For two creator labels there are two matchings. Bound the exponential of the smaller cost by the sum of the two exponentials, then sum over all ordered annihilator labels. There are $2W$ spin orbitals in each column and at most two columns at each distance, giving the row-sum bound in the theorem. Hermiticity bounds the operator norm by this row sum. Positivity is the Gram property. Expanding local charge fields in monomials similarly bounds their correlation, since at least $|q|$ units must cross between their column supports.
 
-\section{Winding coefficients and helicity}
+\section{Winding coefficients and helicity}\label{app:wind}
 At finite cutoff, $Z_R(\theta)$ is entire and $2\pi$-periodic by a unitary axial gauge. For Fourier coefficient $m\ne0$, shift the contour to imaginary part $-\operatorname{sign}(m)aL$. The comparison with a scaled real Hamiltonian and \eqref{eq:cost} bounds the coefficient after the cutoff limit by
 \[
  |z_m|\le Z_{\max}\exp(2\beta EWL a^2-|m|aL)\le Z_{\max}\delta^{|m|},
@@ -79,8 +148,10 @@ To pass to the limit only real trace convergence and dominated convergence in th
 \]
 This proves the helicity bound. Comparing to the maximum over real flux, rather than cutting a seam, is what allows $L/W\to\infty$.
 
+\section{Why the same comparison does not settle the square}\label{app:square}
 On a square $W=L$, these estimates do not yield an adiabatic threshold. In fact the intermediate Hermitian comparison cannot have a small coefficient in $\Omega$ in general. On an even isotropic square torus at zero flux, take Holstein filling $n=1/2$, $U\le t/4$ and $\tau\le t/64$. A dimer trial and free-energy concavity give $t\langle K_x\rangle/V>t/8$, where $K_x$ is the kinetic hopping summed over axial bonds. For the normalized canonical free energy $\mathcal F_N(t')$ as a function of bare hopping, compare the atomic bound $\mathcal F_N(0)\ge -UN-\tau V\log4$ with the dimer trial $\mathcal F_N(t)\le-tN$, then use axis-exchange symmetry. The per-site quadratic cost of $s=\cosh x$ at $x=0$ is $\beta t\langle K_x\rangle/(2V)>\beta t/16$, uniformly in $\Omega$. This cost is not the physical flux curvature. A cancellation involving the physical current, or another estimate, is needed to improve the square-lattice exponent.
 
+\clearpage
 \section*{Supporting material}
 \noindent Article DOI: \href{\LINEARTHREEDOI}{\nolinkurl{doi.org/10.5281/zenodo.24369897}}
 \par\noindent Supplement DOI: \href{\LINEARTHREESUPPDOI}{\nolinkurl{doi.org/10.5281/zenodo.24369899}}

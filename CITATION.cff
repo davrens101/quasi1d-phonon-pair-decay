@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and its replay supplement."
+message: "Please cite the preprint and its replay supplement. See BUILD.md for the local six-page manuscript build."
 title: "Pair density matrices and axial helicity for quantum bond phonons on cylinders"
 authors:
   - family-names: Rens
     given-names: Davis
     affiliation: SuperMatics Inc.
     orcid: https://orcid.org/0000-0001-5839-5197
+    email: davisrens@gmail.com
 doi: 10.5281/zenodo.24369899
 url: https://supermatics.io/research/quasi1d-phonon-pair-decay
 repository-code: https://github.com/SuperMatics-Inc/quasi1d-phonon-pair-decay
@@ -17,4 +18,5 @@ preferred-citation:
       given-names: Davis
       affiliation: SuperMatics Inc.
       orcid: https://orcid.org/0000-0001-5839-5197
+      email: davisrens@gmail.com
   doi: 10.5281/zenodo.24369897

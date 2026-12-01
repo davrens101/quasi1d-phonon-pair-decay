@@ -46,11 +46,12 @@ jobs:
       - name: Install TeX and poppler
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended poppler-utils
       - name: Build manuscript and check references
         working-directory: note
         run: |
           set -euo pipefail
+          export SOURCE_DATE_EPOCH="$(cat source-date-epoch.txt)"
           pdflatex -interaction=nonstopmode -halt-on-error main.tex
           bibtex main
           pdflatex -interaction=nonstopmode -halt-on-error main.tex
