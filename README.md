@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/quasi1d-phonon-pair-decay; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24369897>
+
 # Pair density matrices and axial helicity for quantum bond phonons on cylinders
 
 At positive temperature, making a cylinder longer at fixed width cannot produce an extensive electron-pair eigenvalue in the spinful bond Su-Schrieffer-Heeger (SSH) or density-coupled Holstein model. The equilibrium response to an axial twist also tends to zero, even if the width grows, provided the aspect ratio tends to infinity at fixed hopping, coupling and temperature. The bounds apply at every positive phonon energy and every fixed electron number without direct electron interactions. They do not determine a square-lattice Berezinskii-Kosterlitz-Thouless (BKT) transition or describe the ground state.
