@@ -1,8 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24369897>
-
 # Pair density matrices and axial helicity for quantum bond phonons on cylinders
+
+Check finite identities for pair density matrices and axial helicity on cylinders with quantum bond phonons.
+
+**Preprint, sole author: Davis Rens.** Lean covers the finite core only.
+
+Quick check (see dependencies below): `python -B replay.py --all-mutants && python -B replay_pressure.py --all-mutants`.
+
 
 At positive temperature, making a cylinder longer at fixed width cannot produce an extensive electron-pair eigenvalue in the spinful bond Su-Schrieffer-Heeger (SSH) or density-coupled Holstein model. The equilibrium response to an axial twist also tends to zero, even if the width grows, provided the aspect ratio tends to infinity at fixed hopping, coupling and temperature. The bounds apply at every positive phonon energy and every fixed electron number without direct electron interactions. They do not determine a square-lattice Berezinskii-Kosterlitz-Thouless (BKT) transition or describe the ground state.
 
@@ -80,3 +83,5 @@ AI research agents generated proofs, checks, code and manuscript drafts under D.
 For citation, see the associated Zenodo records: [Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://doi.org/10.5281/zenodo.24369897); [Replay supplement for Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://doi.org/10.5281/zenodo.24369899).
 
 See [CITATION.cff](CITATION.cff) for citation metadata.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
