@@ -4,19 +4,19 @@ title: "Pair density matrices and axial helicity for quantum bond phonons on cyl
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: https://orcid.org/0000-0001-5839-5197
     email: davisrens@gmail.com
 doi: 10.5281/zenodo.24369899
-url: https://supermatics.io/research/quasi1d-phonon-pair-decay
-repository-code: https://github.com/SuperMatics-Inc/quasi1d-phonon-pair-decay
+url: https://doi.org/10.5281/zenodo.24369897
+repository-code: https://github.com/davrens101/quasi1d-phonon-pair-decay
 preferred-citation:
   type: article
   title: "Pair density matrices and axial helicity for quantum bond phonons on cylinders"
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: SuperMatics Inc.
+      affiliation: SuperMatics (acquired 2026)
       orcid: https://orcid.org/0000-0001-5839-5197
       email: davisrens@gmail.com
   doi: 10.5281/zenodo.24369897
