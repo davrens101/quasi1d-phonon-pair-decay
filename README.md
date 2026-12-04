@@ -1,4 +1,4 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/quasi1d-phonon-pair-decay; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24369897>
 
@@ -23,13 +23,13 @@ The cylinder rows share one setup: `L ≥ 3` periodic columns with a positive in
 
 Read the [manuscript PDF](note/main.pdf) (6 pages, 133,132 bytes; SHA-256 `6befbeb90656889d748617f46eb48ef6a1d3142cf729b302dc93e2be1ef022e2`). See [BUILD.md](BUILD.md) to reproduce it.
 
-Research record: [Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://supermatics.io/research/quasi1d-phonon-pair-decay).
+Research record: [Pair density matrices and axial helicity for quantum bond phonons on cylinders](https://doi.org/10.5281/zenodo.24369897).
 
-Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197.
+Davis Rens, SuperMatics (acquired 2026), ORCID 0000-0001-5839-5197.
 
 Article: https://doi.org/10.5281/zenodo.24369897  
 Supplement: https://doi.org/10.5281/zenodo.24369899  
-Source: https://github.com/SuperMatics-Inc/quasi1d-phonon-pair-decay
+Source: https://github.com/davrens101/quasi1d-phonon-pair-decay
 
 The note gives bounds for positive-temperature cylinders and chains with quantum bond phonons. The Holstein result is of known type. The work does not establish a square-lattice BKT bound. `RIGOR.md` contains the extended proof and the source is in `note/`.
 
